@@ -1,4 +1,4 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -13,6 +13,52 @@ type Props = {
     article: string;
   }>;
 };
+
+// =====================================================
+// SEO DINAMICO PER OGNI TUTORIAL
+// =====================================================
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { category, article } = await params;
+
+  const selectedArticle = helpArticles.find(
+    (item) =>
+      item.category === category &&
+      item.slug === article
+  );
+
+  if (!selectedArticle) {
+    return {
+      title: "Tutorial non trovato | MaconClub",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const canonical =
+    `https://maconclub.com/help/${category}/${article}`;
+
+  return {
+    title: `${selectedArticle.title} | MaconClub`,
+
+    description: selectedArticle.description,
+
+    alternates: {
+      canonical,
+    },
+
+    openGraph: {
+      title: `${selectedArticle.title} | MaconClub`,
+      description: selectedArticle.description,
+      url: canonical,
+      siteName: "MaconClub",
+      type: "article",
+    },
+  };
+}
 
 export default async function HelpArticlePage({
   params,

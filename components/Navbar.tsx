@@ -18,46 +18,48 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-8 font-medium text-gray-700">
- 
+        
+        
+{/* Desktop Menu */}
+<nav className="hidden md:flex items-center gap-8 font-medium text-gray-700">
 
   <Link
-    href="/gestionale-asd"
+    href="/software-gestionale-asd"
     className="hover:text-blue-600"
   >
-    Gestionale ASD
+    Software ASD
   </Link>
 
   <Link
     href="/gestionale-societa-sportiva"
     className="hover:text-blue-600"
   >
-    Gestionale Società Sportiva
+    Società Sportive
   </Link>
 
- 
-<Link
-  href="/programma-gestione-associazione-sportiva"
-  className="hover:text-blue-600"
->
-  Programma ASD
-</Link>
+  <Link
+    href="/software-contabilita-asd"
+    className="hover:text-blue-600"
+  >
+    Contabilità ASD
+  </Link>
 
-<Link
-  href="/help"
-  className="hover:text-blue-600"
->
-  Help Center
-</Link>
+  <Link
+    href="/help"
+    className="hover:text-blue-600"
+  >
+    Help Center
+  </Link>
 
-<Link
-  href="/prezzi"
-  className="hover:text-blue-600"
->
-  Prezzi
-</Link>
+  <Link
+    href="/prezzi"
+    className="hover:text-blue-600"
+  >
+    Prezzi
+  </Link>
+
 </nav>
+
 
         {/* Hamburger Button */}
         <button
@@ -68,50 +70,51 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {open && (
-        <div className="md:hidden bg-white border-t">
-          <div className="flex flex-col px-6 py-4 gap-4 font-medium text-gray-700">
-            
+      
+{/* Mobile Menu */}
+{open && (
+  <div className="md:hidden bg-white border-t">
+    <div className="flex flex-col px-6 py-4 gap-4 font-medium text-gray-700">
 
-<Link
-  href="/gestionale-asd"
-  onClick={() => setOpen(false)}
->
-  Gestionale ASD
-</Link>
+      <Link
+        href="/software-gestionale-asd"
+        onClick={() => setOpen(false)}
+      >
+        Software ASD
+      </Link>
 
-<Link
-  href="/gestionale-societa-sportiva"
-  onClick={() => setOpen(false)}
->
-  Gestionale Società Sportiva
-</Link>
+      <Link
+        href="/gestionale-societa-sportiva"
+        onClick={() => setOpen(false)}
+      >
+        Società Sportive
+      </Link>
 
+      <Link
+        href="/software-contabilita-asd"
+        onClick={() => setOpen(false)}
+      >
+        Contabilità ASD
+      </Link>
 
-<Link
-  href="/programma-gestione-associazione-sportiva"
-  onClick={() => setOpen(false)}
->
-  Programma ASD
-</Link>
+      <Link
+        href="/help"
+        onClick={() => setOpen(false)}
+      >
+        Help Center
+      </Link>
 
-<Link
-  href="/help"
-  onClick={() => setOpen(false)}
->
-  Help Center
-</Link>
+      <Link
+        href="/prezzi"
+        onClick={() => setOpen(false)}
+      >
+        Prezzi
+      </Link>
 
-<Link
-  href="/prezzi"
-  onClick={() => setOpen(false)}
->
-  Prezzi
-</Link>
-          </div>
-        </div>
-      )}
+    </div>
+  </div>
+)}
+
     </header>
   );
 }

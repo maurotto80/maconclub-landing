@@ -1,11 +1,7 @@
-import ProgrammaGestioneAssociazioneSportivaClient from "./ProgrammaGestioneAssociazioneSportivaClient";
+//app/programma-gestione-associazione-sportiva/page.tsx
 
-export const metadata = {
-  title: "Programma per gestione associazione sportiva | MaconClub",
-  description:
-    "Programma per la gestione di associazioni sportive: gestione atleti, quote associative, pagamenti, presenze e comunicazioni in un unico software.",
-};
+import { permanentRedirect } from "next/navigation";
 
 export default function Page() {
-  return <ProgrammaGestioneAssociazioneSportivaClient />;
+  permanentRedirect("/software-gestionale-asd");
 }

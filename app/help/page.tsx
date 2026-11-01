@@ -1,11 +1,33 @@
 //app/help/page.tsx
 
+import type { Metadata } from "next";
 import Link from "next/link";
+import HelpSearch from "@/components/HelpSearch";
 
 import {
   helpCategories,
   helpArticles,
 } from "@/data/help-content";
+
+export const metadata: Metadata = {
+  title: "Centro Assistenza MaconClub | Guide e Videotutorial",
+
+  description:
+    "Centro Assistenza MaconClub: consulta guide, videotutorial e documentazione per gestire atleti, allenamenti, pagamenti, convocazioni e tutte le funzionalità del gestionale.",
+
+  alternates: {
+    canonical: "https://maconclub.com/help",
+  },
+
+  openGraph: {
+    title: "Centro Assistenza MaconClub | Guide e Videotutorial",
+    description:
+      "Scopri guide e videotutorial per utilizzare MaconClub e gestire al meglio la tua società sportiva.",
+    url: "https://maconclub.com/help",
+    siteName: "MaconClub",
+    type: "website",
+  },
+};
 
 
 // =====================================================
@@ -53,15 +75,10 @@ export default function HelpPage() {
             tutte le funzionalità di MaconClub.
           </p>
 
-          {/* Ricerca (step successivo) */}
-          <div className="mt-10 max-w-2xl mx-auto">
-            <input
-              type="text"
-              placeholder="🔎 Cerca una funzionalità..."
-              disabled
-              className="w-full px-5 py-4 rounded-2xl text-gray-700 bg-white"
-            />
-          </div>
+          {/* RICERCA GUIDE E VIDEOTUTORIAL */}
+<div className="mt-10 max-w-2xl mx-auto">
+  <HelpSearch />
+</div>
 
         </div>
       </section>
@@ -130,33 +147,7 @@ export default function HelpPage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-gray-900 text-white py-10 text-center">
-  <p className="font-semibold">MaconClub © {new Date().getFullYear()}</p>
-
-  <p className="mt-2">
-    Contatti:{" "}
-    <a className="underline" href="mailto:info@maconclub.com">
-      info@maconclub.com
-    </a>
-  </p>
-
- <div className="mt-2 flex justify-center gap-4">
-  <a
-    href="/privacy"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Privacy Policy
-  </a>
-
-  <a
-    href="/terms"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Termini e Condizioni
-  </a>
-</div>
-</footer>
+     
 
     </main>
   );

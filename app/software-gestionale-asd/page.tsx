@@ -42,13 +42,13 @@ export default function Page() {
         },
       },
       {
-        "@type": "Question",
-        name: "Il software gestisce anche la contabilità?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sì, include prima nota, ricevute fiscali, libro soci e bilancio.",
-        },
-      },
+  "@type": "Question",
+  name: "Quanto costa un software gestionale per ASD?",
+  acceptedAnswer: {
+    "@type": "Answer",
+    text: "MaconClub offre diversi piani di abbonamento a partire da 19€/mese, con funzionalità dedicate alle diverse esigenze delle associazioni sportive. È possibile confrontare i piani nella pagina prezzi.",
+  },
+},
     ],
   };
 

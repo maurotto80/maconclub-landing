@@ -21,12 +21,17 @@ export default function SoftwareContabilitaASDClient() {
 </h1>
 
           <p className="mt-6 text-lg text-gray-700">
-La <strong>contabilità delle ASD</strong> richiede attenzione e precisione.
-Ricevute fiscali, libro soci, prima nota e bilanci devono essere
-gestiti correttamente per rispettare la normativa delle associazioni
-sportive dilettantistiche. Con MaconClub puoi gestire tutta la
-<strong>contabilità della tua associazione sportiva</strong> in un unico
-software professionale.
+  La <strong>gestione economica e amministrativa delle ASD</strong>
+  {" "}richiede organizzazione, precisione e strumenti affidabili.
+
+  Con MaconClub puoi gestire pagamenti, rate e ricevute,
+  organizzare le informazioni dei soci e controllare
+  i movimenti economici della tua associazione sportiva.
+
+  Le funzionalità avanzate, come la prima nota,
+  sono disponibili nei piani dedicati,
+  permettendo alla società di scegliere gli strumenti
+  più adatti alle proprie esigenze.
 </p>
 
           <div className="mt-8">
@@ -41,108 +46,200 @@ software professionale.
         </div>
       </section>
 
-      {/* FUNZIONALITÀ CONTABILI */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-
-          <h2 className="text-3xl font-bold text-center">
-            Tutta la contabilità della tua ASD in un unico software
-          </h2>
-
-          <div className="mt-12 grid md:grid-cols-2 gap-10 text-gray-700">
-
-            <div>
-              <h3 className="font-bold text-green-600 text-xl">
-                📒 Prima nota automatica
-              </h3>
-              <p className="mt-4">
-                Ogni pagamento registrato aggiorna automaticamente
-                la prima nota della tua associazione.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-green-600 text-xl">
-                🧾 Ricevute fiscali digitali
-              </h3>
-              <p className="mt-4">
-                Genera ricevute PDF professionali in pochi secondi.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-green-600 text-xl">
-                📘 Libro soci digitale
-              </h3>
-              <p className="mt-4">
-                Gestione iscrizione, dimissioni e archivio storico soci.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-green-600 text-xl">
-                📊 Bilancio stagionale e annuale
-              </h3>
-              <p className="mt-4">
-                Controllo completo delle entrate e uscite della tua ASD.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* CONTABILITÀ ASD */}
-<section className="py-20 bg-white px-6">
-  <div className="max-w-4xl mx-auto">
+      
+{/* FUNZIONALITÀ CONTABILI */}
+<section className="py-20 px-6 bg-white">
+  <div className="max-w-6xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
-      Come funziona la contabilità di una ASD
+      Gestione economica e contabile della tua ASD
     </h2>
 
-    <p className="mt-6 text-lg text-gray-700">
-      Le associazioni sportive dilettantistiche devono gestire
-      correttamente entrate e uscite economiche.
-      Quote associative, contributi, sponsorizzazioni e
-      pagamenti degli atleti devono essere registrati
-      nella contabilità dell'associazione.
+    <p className="mt-6 text-lg text-gray-700 text-center max-w-3xl mx-auto">
+      MaconClub integra strumenti per organizzare pagamenti,
+      ricevute, soci e movimenti economici.
+      Le funzionalità sono disponibili in base
+      al piano di abbonamento scelto.
     </p>
 
-    <p className="mt-4 text-gray-700">
-      Utilizzare un software per la contabilità delle ASD
-      permette di tenere sotto controllo prima nota,
-      ricevute fiscali e bilanci in modo semplice,
-      evitando errori e perdite di dati.
+    <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      {/* PAGAMENTI */}
+      <div className="p-8 bg-blue-50 rounded-2xl border border-blue-100">
+        <span className="text-xs font-bold text-blue-700">
+          PIANO PLUS E SUPERIORI
+        </span>
+
+        <h3 className="mt-3 text-xl font-bold text-gray-900">
+          💳 Gestione pagamenti e rate
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Registra i pagamenti degli atleti, controlla
+          le scadenze e gestisci le quote attraverso
+          un sistema centralizzato.
+          Monitora gli importi versati e le somme
+          ancora da incassare.
+        </p>
+      </div>
+
+      {/* RICEVUTE */}
+      <div className="p-8 bg-blue-50 rounded-2xl border border-blue-100">
+        <span className="text-xs font-bold text-blue-700">
+          PIANO PLUS E SUPERIORI
+        </span>
+
+        <h3 className="mt-3 text-xl font-bold text-gray-900">
+          🧾 Ricevute in PDF
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Genera ricevute in formato PDF associate
+          ai pagamenti registrati.
+          Consulta lo storico delle ricevute
+          e mantieni organizzata la documentazione
+          economica degli atleti.
+        </p>
+      </div>
+
+      {/* PRIMA NOTA */}
+      <div className="p-8 bg-green-50 rounded-2xl border border-green-100">
+        <span className="text-xs font-bold text-green-700">
+          PIANO ENTERPRISE
+        </span>
+
+        <h3 className="mt-3 text-xl font-bold text-gray-900">
+          📒 Prima nota
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Organizza entrate e uscite della società
+          attraverso il modulo di prima nota.
+          Consulta i movimenti economici
+          e mantieni sotto controllo
+          la situazione amministrativa.
+        </p>
+      </div>
+
+      {/* LIBRO SOCI */}
+      <div className="p-8 bg-gray-50 rounded-2xl border border-gray-200">
+        <span className="text-xs font-bold text-gray-600">
+          GESTIONE ASSOCIATIVA
+        </span>
+
+        <h3 className="mt-3 text-xl font-bold text-gray-900">
+          📘 Libro soci digitale
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Organizza le informazioni dei soci,
+          consulta lo storico delle iscrizioni
+          e gestisci le registrazioni
+          e le variazioni dello stato associativo.
+        </p>
+      </div>
+
+    </div>
+
+    <p className="mt-8 text-sm text-gray-500 text-center">
+      Le funzionalità disponibili possono variare
+      in base al piano sottoscritto
+      e alla configurazione dell'organizzazione.
+    </p>
+
+  </div>
+</section>
+
+
+     {/* GESTIONE ECONOMICA ASD */}
+<section className="py-20 bg-gray-50 px-6">
+  <div className="max-w-5xl mx-auto">
+
+    <h2 className="text-3xl font-bold text-center">
+      Come organizzare la gestione economica della tua ASD
+    </h2>
+
+    <p className="mt-6 text-lg text-gray-700 text-center max-w-3xl mx-auto">
+      Dalla registrazione delle quote al controllo dei movimenti
+      economici, MaconClub aiuta dirigenti e segreteria
+      a mantenere una gestione amministrativa organizzata.
+    </p>
+
+    <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div className="bg-white p-7 rounded-2xl shadow-sm">
+        <h3 className="text-lg font-bold text-blue-600">
+          1. Registra i pagamenti
+        </h3>
+        <p className="mt-4 text-gray-700">
+          Associa i versamenti agli atleti, consulta le rate
+          e individua facilmente le scadenze ancora aperte.
+        </p>
+      </div>
+
+      <div className="bg-white p-7 rounded-2xl shadow-sm">
+        <h3 className="text-lg font-bold text-blue-600">
+          2. Organizza le ricevute
+        </h3>
+        <p className="mt-4 text-gray-700">
+          Genera le ricevute PDF dei pagamenti registrati
+          e conserva uno storico consultabile
+          delle operazioni effettuate.
+        </p>
+      </div>
+
+      <div className="bg-white p-7 rounded-2xl shadow-sm">
+        <h3 className="text-lg font-bold text-green-600">
+          3. Controlla entrate e uscite
+        </h3>
+        <p className="mt-4 text-gray-700">
+          Con il modulo Prima Nota del piano ENTERPRISE,
+          organizza i movimenti economici e consulta
+          la situazione amministrativa della società.
+        </p>
+      </div>
+
+    </div>
+
+    <p className="mt-8 text-sm text-gray-500 text-center">
+      Pagamenti e ricevute sono disponibili dal piano PLUS.
+      La Prima Nota è inclusa nel piano ENTERPRISE.
     </p>
 
   </div>
 </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gray-50 text-center px-6">
-        <div className="max-w-3xl mx-auto">
+<section className="py-20 bg-green-50 text-center px-6">
+  <div className="max-w-3xl mx-auto">
 
-          <h2 className="text-3xl font-bold">
-            Semplifica la contabilità della tua ASD
-          </h2>
+    <h2 className="text-3xl sm:text-4xl font-extrabold">
+      Semplifica la gestione economica della tua ASD
+    </h2>
 
-          <p className="mt-6 text-lg text-gray-700">
-            Con MaconClub elimini errori manuali e sistemi separati.
-            Centralizza tutto in un unico software gestionale.
-          </p>
+    <p className="mt-6 text-lg text-gray-700">
+      Scopri come MaconClub può aiutarti a gestire
+      pagamenti, ricevute e movimenti economici
+      della tua associazione sportiva attraverso
+      un'unica piattaforma digitale.
+    </p>
 
-          <div className="mt-8">
-            <button
-              onClick={() => setShowDemoForm(true)}
-              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
-            >
-              Prova MaconClub
-            </button>
-          </div>
+    <div className="mt-8">
+      <button
+        onClick={() => setShowDemoForm(true)}
+        className="px-8 py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-lg transition"
+      >
+        Richiedi una demo gratuita
+      </button>
+    </div>
 
-        </div>
-      </section>
+    <p className="mt-4 text-sm text-gray-500">
+      Scopri i moduli amministrativi disponibili
+      nei diversi piani MaconClub.
+    </p>
+
+  </div>
+</section>
       {/* APPROFONDIMENTI SEO */}
 <section className="py-20 bg-gray-50 px-6">
   <div className="max-w-5xl mx-auto text-center">
@@ -177,53 +274,30 @@ software professionale.
       </div>
 
       <div className="bg-white p-8 rounded-2xl shadow">
-        <h3 className="text-xl font-bold text-green-600">
-          Software contabilità ASD
-        </h3>
-        <p className="mt-4 text-gray-700">
-          Prima nota, ricevute fiscali, libro soci e bilancio
-          integrati in un unico sistema professionale.
-        </p>
+  <h3 className="text-xl font-bold text-green-600">
+    Scopri tutti i moduli MaconClub
+  </h3>
 
-        <a
-          href="/software-contabilita-asd"
-          className="inline-block mt-6 text-green-600 font-semibold underline hover:text-green-800"
-        >
-          Scopri il software contabilità ASD →
-        </a>
-      </div>
+  <p className="mt-4 text-gray-700">
+    Dalla gestione degli atleti alla contabilità:
+    scopri tutte le funzionalità sportive,
+    amministrative e organizzative disponibili
+    nei diversi piani MaconClub.
+  </p>
+
+  <a
+    href="/software-gestionale-asd"
+    className="inline-block mt-6 text-green-600 font-semibold underline hover:text-green-800"
+  >
+    Scopri il software gestionale completo →
+  </a>
+</div>
 
     </div>
   </div>
 </section>
 
-{/* FOOTER */}
-      <footer className="bg-gray-900 text-white py-10 text-center">
-  <p className="font-semibold">MaconClub © {new Date().getFullYear()}</p>
 
-  <p className="mt-2">
-    Contatti:{" "}
-    <a className="underline" href="mailto:info@maconclub.com">
-      info@maconclub.com
-    </a>
-  </p>
-
-  <div className="mt-2 flex justify-center gap-4">
-  <a
-    href="/privacy"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Privacy Policy
-  </a>
-
-  <a
-    href="/terms"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Termini e Condizioni
-  </a>
-</div>
-</footer>
 
       <DemoModal
         open={showDemoForm}

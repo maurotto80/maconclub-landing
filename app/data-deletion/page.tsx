@@ -131,38 +131,7 @@ export default function DataDeletionPage() {
         </section>
       </div>
 
-      {/* FOOTER */}
-      <footer className="bg-gray-900 text-white py-10 text-center mt-16">
-        <p className="font-semibold">
-          MaconClub © {new Date().getFullYear()}
-        </p>
-
-        <p className="mt-2">
-          Contatti:{" "}
-          <a
-            className="underline"
-            href="mailto:info@maconclub.com"
-          >
-            info@maconclub.com
-          </a>
-        </p>
-
-        <div className="mt-2 flex justify-center gap-4">
-          <a
-            href="/privacy"
-            className="underline text-gray-300 hover:text-white"
-          >
-            Privacy Policy
-          </a>
-
-          <a
-            href="/terms"
-            className="underline text-gray-300 hover:text-white"
-          >
-            Termini e Condizioni
-          </a>
-        </div>
-      </footer>
+      
     </main>
   );
 }

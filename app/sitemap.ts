@@ -1,50 +1,73 @@
-import { MetadataRoute } from "next";
+
+import type { MetadataRoute } from "next";
+
+import {
+  helpCategories,
+  helpArticles,
+} from "@/data/help-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://maconclub.com";
 
-  return [
+  // Pagine principali
+  const mainPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: new Date("2026-02-25"),
+      url: baseUrl,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/prezzi`,
-      lastModified: new Date("2026-03-24"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/software-gestionale-asd`,
-      lastModified: new Date("2026-02-25"),
-      changeFrequency: "weekly",
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/gestionale-societa-sportiva`,
-      lastModified: new Date("2026-02-25"),
-      changeFrequency: "weekly",
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/software-contabilita-asd`,
-      lastModified: new Date("2026-02-25"),
-      changeFrequency: "weekly",
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/gestionale-asd`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/programma-gestione-associazione-sportiva`,
-      lastModified: new Date(),
+      url: `${baseUrl}/help`,
       changeFrequency: "weekly",
       priority: 0.8,
     },
+  ];
+
+  // Categorie che contengono almeno una guida
+  const categoryPages: MetadataRoute.Sitemap =
+    helpCategories
+      .filter((category) =>
+        helpArticles.some(
+          (article) => article.category === category.slug
+        )
+      )
+      .map((category) => ({
+        url: `${baseUrl}/help/${category.slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      }));
+
+  // Singoli articoli e videotutorial
+  const articlePages: MetadataRoute.Sitemap =
+    helpArticles.map((article) => ({
+      url: `${baseUrl}/help/${article.category}/${article.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    }));
+
+  return [
+    ...mainPages,
+    ...categoryPages,
+    ...articlePages,
   ];
 }

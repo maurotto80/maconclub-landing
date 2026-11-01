@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 import Script from "next/script";
 import { FaWhatsapp } from "react-icons/fa";
@@ -39,11 +40,7 @@ export const metadata: Metadata = {
     "MaconClub",
   ],
 
-  authors: [{ name: "MaconService" }],
-
-  alternates: {
-    canonical: "https://maconclub.com",
-  },
+    authors: [{ name: "MaconService" }],
 
   openGraph: {
     title: "Software gestionale per ASD sportive | MaconClub",
@@ -127,8 +124,12 @@ export default function RootLayout({
   })}
 </Script>
 
-                <Navbar />
+                        <Navbar />
+
         {children}
+
+        {/* FOOTER GLOBALE */}
+        <Footer />
 
         {/* ==========================================
             WHATSAPP BUSINESS — PULSANTE FLOTTANTE

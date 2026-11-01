@@ -39,31 +39,7 @@ senza fogli Excel o sistemi separati.
         </div>
       </section>
 
-      {/* COSA FA UN GESTIONALE PER SOCIETÀ SPORTIVE */}
-<section className="py-20 px-6 bg-white">
-  <div className="max-w-4xl mx-auto">
-
-    <h2 className="text-3xl font-bold text-center">
-      Cosa fa un gestionale per società sportive
-    </h2>
-
-    <p className="mt-6 text-lg text-gray-700">
-      Un software gestionale per società sportive aiuta
-      dirigenti e allenatori a organizzare le attività del club.
-      Dalla gestione degli atleti fino alla comunicazione
-      con genitori e staff tecnico.
-    </p>
-
-    <ul className="mt-8 space-y-3 text-gray-700 text-lg">
-      <li>• gestione squadre e categorie</li>
-      <li>• organizzazione allenamenti</li>
-      <li>• convocazioni digitali</li>
-      <li>• comunicazioni con genitori</li>
-      <li>• monitoraggio presenze</li>
-    </ul>
-
-  </div>
-</section>
+      
 
       {/* GESTIONE ATLETI */}
       <section className="py-20 px-6">
@@ -82,21 +58,31 @@ senza fogli Excel o sistemi separati.
         </div>
       </section>
 
-      {/* ISCRIZIONI */}
-      <section className="py-20 bg-gray-50 px-6">
-        <div className="max-w-4xl mx-auto">
+     {/* ISCRIZIONI */}
+<section className="py-20 bg-gray-50 px-6">
+  <div className="max-w-4xl mx-auto">
 
-          <h2 className="text-3xl font-bold text-center">
-            Gestione iscrizioni e tesseramenti digitali
-          </h2>
+    <h2 className="text-3xl font-bold text-center">
+      Iscrizioni online e gestione documenti degli atleti
+    </h2>
 
-          <p className="mt-6 text-lg text-gray-700">
-            Centralizza iscrizioni, documentazione e stato tesseramento.
-            Riduci errori manuali e tieni tutto aggiornato in tempo reale.
-          </p>
+    <p className="mt-6 text-lg text-gray-700">
+      Digitalizza le iscrizioni alla tua società sportiva
+      attraverso moduli online dedicati alle famiglie.
+      Raccogli i dati anagrafici degli atleti e dei genitori,
+      gestisci le richieste di iscrizione e organizza
+      la documentazione in un unico archivio digitale.
+    </p>
 
-        </div>
-      </section>
+    <p className="mt-4 text-gray-700">
+      MaconClub permette inoltre di registrare il numero
+      di tesseramento degli atleti, controllare i documenti
+      caricati e consultare le informazioni direttamente
+      dal profilo di ogni atleta.
+    </p>
+
+  </div>
+</section>
 
       {/* STAFF */}
       <section className="py-20 px-6 bg-white">
@@ -115,78 +101,190 @@ senza fogli Excel o sistemi separati.
         </div>
       </section>
 
-      {/* CALENDARIO */}
-      <section className="py-20 bg-gray-50 px-6">
-        <div className="max-w-4xl mx-auto">
+      {/* CALENDARIO E CONVOCAZIONI */}
+<section className="py-20 bg-gray-50 px-6">
+  <div className="max-w-4xl mx-auto">
 
-          <h2 className="text-3xl font-bold text-center">
-            Calendari allenamenti e partite
-          </h2>
+    <h2 className="text-3xl font-bold text-center">
+      Calendario allenamenti, convocazioni e distinte gara
+    </h2>
 
-          <p className="mt-6 text-lg text-gray-700">
-            Gestisci calendario allenamenti, partite,
-            convocazioni e presenze in modo semplice.
-            Tutti i membri ricevono notifiche in tempo reale.
-          </p>
+    <p className="mt-6 text-lg text-gray-700">
+      Organizza allenamenti, partite ed eventi sportivi
+      attraverso un calendario digitale centralizzato.
+      Allenatori e dirigenti possono gestire le attività
+      dei gruppi, consultare le presenze e organizzare
+      le convocazioni direttamente da MaconClub.
+    </p>
 
-        </div>
-      </section>
+    <p className="mt-4 text-gray-700">
+      Le convocazioni permettono di selezionare gli atleti,
+      comunicare luogo e orari degli incontri e inviare
+      notifiche alle famiglie attraverso l'app.
+    </p>
+
+    <h3 className="mt-10 text-xl font-bold text-blue-600">
+      Distinta gara in PDF
+    </h3>
+
+    <p className="mt-4 text-gray-700">
+      Per le partite, MaconClub permette di preparare
+      una distinta gara con elenco dei giocatori convocati,
+      numero di maglia, data di nascita e numero
+      di tesseramento.
+    </p>
+
+    <p className="mt-4 text-gray-700">
+      È possibile modificare i numeri di maglia,
+      organizzare l'ordine dei giocatori e generare
+      una distinta in formato PDF pronta per la stampa.
+    </p>
+
+    <p className="mt-6 text-sm text-gray-500">
+      Le funzionalità di convocazione e distinta gara
+      sono disponibili nei piani che includono
+      il modulo Convocazioni.
+    </p>
+
+  </div>
+</section>
 
       {/* AREA GENITORI */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
+<section className="py-20 px-6 bg-white">
+  <div className="max-w-4xl mx-auto">
 
-          <h2 className="text-3xl font-bold text-center">
-            Area genitori e comunicazioni integrate
-          </h2>
+    <h2 className="text-3xl font-bold text-center">
+      Area genitori e comunicazioni digitali
+    </h2>
 
-          <p className="mt-6 text-lg text-gray-700">
-            Comunica con genitori e atleti tramite notifiche push,
-            convocazioni digitali e messaggi centralizzati.
-            Niente più gruppi WhatsApp disordinati.
-          </p>
+    <p className="mt-6 text-lg text-gray-700">
+      MaconClub mette a disposizione delle famiglie
+      un'area riservata, accessibile tramite app,
+      per consultare le informazioni sportive
+      dei propri figli e ricevere aggiornamenti
+      dalla società.
+    </p>
 
-        </div>
-      </section>
+    <h3 className="mt-10 text-xl font-bold text-blue-600">
+      Tutte le informazioni in un'unica app
+    </h3>
 
-      {/* VANTAGGI */}
-      <section className="py-20 bg-gray-50 px-6">
-        <div className="max-w-4xl mx-auto">
+    <ul className="mt-5 space-y-3 text-gray-700 text-lg">
+      <li>• Calendario degli allenamenti e delle partite</li>
+      <li>• Convocazioni e conferma della partecipazione</li>
+      <li>• Comunicazioni ufficiali della società sportiva</li>
+      <li>• Notifiche push per gli aggiornamenti importanti</li>
+      <li>• Consultazione di documenti e informazioni dell'atleta</li>
+      <li>• Situazione dei pagamenti e ricevute, se abilitata</li>
+    </ul>
 
-          <h2 className="text-3xl font-bold text-center">
-            Perché scegliere un gestionale per società sportiva
-          </h2>
+    <p className="mt-6 text-gray-700">
+      Allenatori e dirigenti possono comunicare
+      direttamente con le famiglie attraverso
+      gli strumenti integrati nel gestionale,
+      riducendo messaggi dispersi e informazioni
+      difficili da recuperare.
+    </p>
 
-          <ul className="mt-8 space-y-3 text-lg text-gray-700">
-            <li>• Organizzazione centralizzata</li>
-            <li>• Riduzione errori manuali</li>
-            <li>• Maggiore trasparenza gestionale</li>
-            <li>• Comunicazioni più rapide</li>
-            <li>• Gestione professionale del club</li>
-          </ul>
+    <p className="mt-4 text-sm text-gray-500">
+      Alcune funzionalità sono disponibili in base
+      al piano MaconClub sottoscritto e alle
+      impostazioni della società sportiva.
+    </p>
 
-        </div>
-      </section>
+  </div>
+</section>
+
+      {/* VANTAGGI PER LA SOCIETÀ SPORTIVA */}
+<section className="py-20 bg-gray-50 px-6">
+  <div className="max-w-6xl mx-auto">
+
+    <h2 className="text-3xl font-bold text-center">
+      Un gestionale sportivo utile a tutta la società
+    </h2>
+
+    <p className="mt-6 text-lg text-gray-700 text-center max-w-3xl mx-auto">
+      MaconClub semplifica il lavoro quotidiano di dirigenti,
+      allenatori e famiglie, mettendo a disposizione
+      strumenti dedicati alle diverse esigenze del club.
+    </p>
+
+    <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      {/* DIRIGENTI */}
+      <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <h3 className="text-xl font-bold text-blue-600">
+          Dirigenti e segreteria
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Gestiscono anagrafiche, iscrizioni, documentazione
+          e organizzazione dei gruppi sportivi da un unico
+          pannello, mantenendo le informazioni aggiornate.
+        </p>
+      </div>
+
+      {/* ALLENATORI */}
+      <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <h3 className="text-xl font-bold text-blue-600">
+          Allenatori
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Consultano gli atleti dei propri gruppi,
+          organizzano gli allenamenti, registrano
+          le presenze e gestiscono le convocazioni
+          secondo le autorizzazioni disponibili.
+        </p>
+      </div>
+
+      {/* GENITORI */}
+      <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <h3 className="text-xl font-bold text-blue-600">
+          Genitori e famiglie
+        </h3>
+
+        <p className="mt-4 text-gray-700">
+          Ricevono comunicazioni, consultano gli
+          appuntamenti sportivi e seguono le attività
+          dei propri figli attraverso l'area riservata.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
       {/* CTA */}
-      <section className="py-20 text-center px-6">
-        <div className="max-w-3xl mx-auto">
+<section className="py-20 text-center px-6 bg-blue-50">
+  <div className="max-w-3xl mx-auto">
 
-          <h2 className="text-3xl font-extrabold">
-            Porta la tua società sportiva a un livello superiore
-          </h2>
+    <h2 className="text-3xl sm:text-4xl font-extrabold">
+      Semplifica la gestione della tua società sportiva
+    </h2>
 
-          <div className="mt-8">
-            <button
-              onClick={() => setShowDemoForm(true)}
-              className="px-6 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold"
-            >
-              Prova MaconClub
-            </button>
-          </div>
+    <p className="mt-6 text-lg text-gray-700">
+      Scopri come MaconClub può aiutarti a organizzare
+      atleti, allenatori, convocazioni e comunicazioni
+      in un'unica piattaforma digitale.
+    </p>
 
-        </div>
-      </section>
+    <div className="mt-8">
+      <button
+        onClick={() => setShowDemoForm(true)}
+        className="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg transition"
+      >
+        Richiedi una demo gratuita
+      </button>
+    </div>
+
+    <p className="mt-4 text-sm text-gray-500">
+      Scopri le funzionalità più adatte alla tua società sportiva.
+    </p>
+
+  </div>
+</section>
 
       {/* LINKING SEO */}
       <section className="py-20 bg-gray-50 px-6">
@@ -226,33 +324,7 @@ senza fogli Excel o sistemi separati.
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-gray-900 text-white py-10 text-center">
-  <p className="font-semibold">MaconClub © {new Date().getFullYear()}</p>
-
-  <p className="mt-2">
-    Contatti:{" "}
-    <a className="underline" href="mailto:info@maconclub.com">
-      info@maconclub.com
-    </a>
-  </p>
-
-  <div className="mt-2 flex justify-center gap-4">
-  <a
-    href="/privacy"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Privacy Policy
-  </a>
-
-  <a
-    href="/terms"
-    className="underline text-gray-300 hover:text-white"
-  >
-    Termini e Condizioni
-  </a>
-</div>
-</footer>
+      
 
       <DemoModal
         open={showDemoForm}

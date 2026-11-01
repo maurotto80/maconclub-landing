@@ -1,5 +1,6 @@
 //app/help/[category]/page.tsx
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -14,6 +15,55 @@ type Props = {
     category: string;
   }>;
 };
+
+// =====================================================
+// SEO DINAMICO CATEGORIE HELP CENTER
+// =====================================================
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { category: categorySlug } = await params;
+
+  const category = helpCategories.find(
+    (item) => item.slug === categorySlug
+  );
+
+  if (!category) {
+    return {
+      title: "Categoria non trovata | MaconClub",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const canonical =
+    `https://maconclub.com/help/${category.slug}`;
+
+  const title =
+    `Guide e tutorial ${category.title} | MaconClub`;
+
+  const description =
+    `Consulta guide e videotutorial MaconClub dedicati a ${category.title}. Scopri come utilizzare le funzionalità del gestionale sportivo.`;
+
+  return {
+    title,
+    description,
+
+    alternates: {
+      canonical,
+    },
+
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "MaconClub",
+      type: "website",
+    },
+  };
+}
 
 export default async function HelpCategoryPage({
   params,

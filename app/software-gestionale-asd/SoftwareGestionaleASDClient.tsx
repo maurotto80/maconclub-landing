@@ -40,7 +40,7 @@ e società sportive.
 </button>
 
             <a
-  href="https://wa.me/393351004423"
+  href="https://wa.me/393273213234"
   target="_blank"
   rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-center"
@@ -137,11 +137,27 @@ e società sportive.
 <section className="py-20 px-6 bg-white">
   <div className="max-w-4xl mx-auto">
 
-    <h2 className="text-3xl font-bold text-center">
+        <h2 className="text-3xl font-bold text-center">
       Perché Excel non è più sufficiente per gestire una ASD
     </h2>
 
-    {/* BENEFICI SOFTWARE ASD */}
+    <p className="mt-6 text-lg text-gray-700">
+      Molte associazioni sportive dilettantistiche utilizzano ancora Excel
+      per gestire quote, soci e pagamenti. Tuttavia, un foglio di calcolo
+      non è progettato per gestire convocazioni, presenze, ricevute fiscali
+      e bilanci in modo integrato.
+    </p>
+
+    <p className="mt-4 text-gray-700">
+      Con un software gestionale per ASD come MaconClub,
+      tutti i dati sono collegati tra loro: quando registri un pagamento,
+      puoi generare automaticamente la ricevuta fiscale e       aggiornare la prima nota senza inserimenti manuali.
+    </p>
+
+  </div>
+</section>
+
+{/* BENEFICI SOFTWARE ASD */}
 <section className="py-20 px-6 bg-gray-50">
   <div className="max-w-4xl mx-auto">
 
@@ -156,23 +172,6 @@ e società sportive.
       <li>• Comunicazioni rapide con allenatori e genitori</li>
       <li>• Gestione contabile integrata per le associazioni sportive</li>
     </ul>
-
-  </div>
-</section>
-
-    <p className="mt-6 text-lg text-gray-700">
-      Molte associazioni sportive dilettantistiche utilizzano ancora Excel
-      per gestire quote, soci e pagamenti. Tuttavia, un foglio di calcolo
-      non è progettato per gestire convocazioni, presenze, ricevute fiscali
-      e bilanci in modo integrato.
-    </p>
-
-    <p className="mt-4 text-gray-700">
-      Con un software gestionale per ASD come MaconClub,
-      tutti i dati sono collegati tra loro: quando registri un pagamento,
-      puoi generare automaticamente la ricevuta fiscale e aggiornare
-      la prima nota senza inserimenti manuali.
-    </p>
 
   </div>
 </section>
@@ -208,62 +207,48 @@ e società sportive.
   </div>
 </section>
 
-{/* ERRORI COMUNI NELLA GESTIONE ASD */}
-<section className="py-20 px-6 bg-white">
-  <div className="max-w-4xl mx-auto">
-
-    <h2 className="text-3xl font-bold text-center">
-      Errori comuni nella gestione delle associazioni sportive
-    </h2>
-
-    <p className="mt-6 text-lg text-gray-700">
-      Molte ASD commettono errori organizzativi che possono
-      compromettere la gestione amministrativa:
-    </p>
-
-    <ul className="mt-6 space-y-3 text-gray-700 text-lg">
-      <li>• Ricevute non collegate ai pagamenti</li>
-      <li>• Libro soci non aggiornato</li>
-      <li>• Prima nota incompleta</li>
-      <li>• Dati sparsi su più software</li>
-      <li>• Comunicazioni non tracciate</li>
-    </ul>
-
-    <p className="mt-6 text-gray-700">
-      Utilizzare un software gestionale per ASD professionale
-      permette di centralizzare tutto e ridurre drasticamente
-      questi problemi.
-    </p>
-
-  </div>
-</section>
 {/* NORMATIVA E OBBLIGHI FISCALI */}
+
 <section className="py-20 bg-gray-50 px-6">
   <div className="max-w-4xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
-      Normativa e obblighi fiscali per le ASD
-    </h2>
+  Gestione amministrativa e adempimenti delle ASD
+</h2>
 
-    <p className="mt-6 text-lg text-gray-700">
-      Le associazioni sportive dilettantistiche devono rispettare
-      obblighi amministrativi e fiscali precisi. Tra questi:
-    </p>
+<p className="mt-6 text-lg text-gray-700">
+  La gestione di un'associazione sportiva dilettantistica
+  richiede attenzione alla documentazione, ai movimenti
+  economici e agli adempimenti amministrativi e fiscali
+  applicabili alla propria organizzazione.
+</p>
 
-    <ul className="mt-6 space-y-3 text-gray-700 text-lg">
-      <li>• Tenuta aggiornata del libro soci</li>
-      <li>• Tracciabilità delle entrate e uscite</li>
-      <li>• Emissione corretta delle ricevute fiscali</li>
-      <li>• Rendiconto annuale e bilancio stagionale</li>
-      <li>• Corretta archiviazione dei documenti</li>
-    </ul>
+<p className="mt-4 text-gray-700">
+  MaconClub mette a disposizione strumenti digitali
+  per organizzare e controllare diverse attività:
+</p>
 
-    <p className="mt-6 text-gray-700">
-      Un software gestionale per ASD come MaconClub
-      facilita il rispetto di questi obblighi,
-      riducendo il rischio di errori amministrativi
-      e migliorando la trasparenza della gestione.
-    </p>
+<ul className="mt-6 space-y-3 text-gray-700 text-lg">
+  <li>• Gestione e aggiornamento del libro soci</li>
+  <li>• Registrazione delle entrate e delle uscite</li>
+  <li>• Gestione dei pagamenti e generazione delle ricevute</li>
+  <li>• Organizzazione della prima nota e dei riepiloghi economici</li>
+  <li>• Archiviazione digitale della documentazione</li>
+</ul>
+
+<p className="mt-6 text-gray-700">
+  Grazie alle funzionalità disponibili nei diversi piani,
+  MaconClub aiuta le ASD a mantenere le informazioni
+  organizzate, ridurre le operazioni manuali e migliorare
+  il controllo amministrativo.
+</p>
+
+<p className="mt-4 text-sm text-gray-500">
+  Gli adempimenti previsti dalla normativa dipendono
+  dalle caratteristiche e dal regime dell'organizzazione.
+  Il software supporta la gestione amministrativa,
+  ma non sostituisce la consulenza di un professionista.
+</p>
 
   </div>
 </section>
@@ -304,20 +289,35 @@ e società sportive.
 
             <div>
               <h3 className="font-bold">
-                Quanto costa un software gestionale per ASD?
-              </h3>
-              <p className="mt-2 text-gray-700">
-                MaconClub parte da 19€/mese. Nessun costo nascosto.
-              </p>
+  Quanto costa un software gestionale per ASD?
+</h3>
+<p className="mt-2 text-gray-700">
+  MaconClub offre diversi piani di abbonamento,
+  a partire da 19€/mese, con funzionalità
+  dedicate alle diverse esigenze delle associazioni sportive.
+  Consulta la{" "}
+  <a
+    href="/prezzi"
+    className="text-blue-600 font-semibold underline hover:text-blue-800"
+  >
+    pagina dei prezzi
+  </a>{" "}
+  per confrontare i piani disponibili.
+</p>
             </div>
 
             <div>
               <h3 className="font-bold">
-                MaconClub gestisce anche la contabilità?
-              </h3>
-              <p className="mt-2 text-gray-700">
-                Sì. Include prima nota, ricevute fiscali, libro soci e bilancio.
-              </p>
+  MaconClub gestisce anche la contabilità?
+</h3>
+<p className="mt-2 text-gray-700">
+  Sì. MaconClub integra strumenti per la gestione
+  amministrativa e contabile delle associazioni sportive.
+  Le funzionalità disponibili dipendono dal piano scelto:
+  il piano PLUS include la gestione di pagamenti e ricevute,
+  mentre il piano ENTERPRISE offre strumenti avanzati
+  come la prima nota.
+</p>
             </div>
 
             <div>
@@ -412,26 +412,7 @@ e società sportive.
   </div>
 </section>
 
-{/* FOOTER */}
-      <footer className="bg-gray-900 text-white py-10 text-center">
-  <p className="font-semibold">MaconClub © {new Date().getFullYear()}</p>
 
-  <p className="mt-2">
-    Contatti:{" "}
-    <a className="underline" href="mailto:info@maconclub.com">
-      info@maconclub.com
-    </a>
-  </p>
-
-  <p className="mt-2">
-    <a
-      href="/privacy"
-      className="underline text-gray-300 hover:text-white"
-    >
-      Privacy Policy
-    </a>
-  </p>
-</footer>
       {/* MODALE DEMO */}
       <DemoModal
         open={showDemoForm}
