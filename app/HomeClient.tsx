@@ -195,7 +195,7 @@ export default function HomeClient() {
             {Array.from({ length: 7 }, (_, index) => (
               <img
                 key={index}
-                src={`/clubs/club-${index + 1}.png`}
+                src={`/clubs/club-${index + 1}-240.webp`}
                 alt={`Società sportiva cliente MaconClub ${index + 1}`}
                 loading="lazy"
                 className="h-16 w-16 object-contain sm:h-20 sm:w-20"
@@ -250,7 +250,7 @@ export default function HomeClient() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-700">
               Le funzionalità disponibili dipendono dal piano scelto.
             </p>
             <Link

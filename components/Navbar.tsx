@@ -47,7 +47,7 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-3"
           >
             <img
-              src="/logo.png"
+              src="/logo-132.webp"
               alt="MaconClub"
               width={44}
               height={44}
