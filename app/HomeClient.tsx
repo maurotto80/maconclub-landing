@@ -1,828 +1,515 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import DemoModal from "@/components/DemoModal";
+import { ProductShowcase, MobileShowcase } from "@/components/ProductShowcase";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiCheckCircle,
+  FiUsers,
+  FiCalendar,
+  FiClipboard,
+  FiCreditCard,
+  FiSmartphone,
+  FiBookOpen,
+  FiFolder,
+  FiMonitor,
+  FiHelpCircle,
+} from "react-icons/fi";
+import {
+  FaWhatsapp,
+  FaPaypal,
+  FaApple,
+  FaGooglePlay,
+} from "react-icons/fa";
+
+const features = [
+  {
+    icon: FiUsers,
+    title: "Atleti e iscrizioni",
+    description: "Anagrafiche, gruppi, iscrizioni online, tesseramenti e documentazione.",
+    href: "/gestionale-societa-sportiva",
+  },
+  {
+    icon: FiCalendar,
+    title: "Allenamenti e presenze",
+    description: "Organizza calendari, sessioni di allenamento e report delle presenze.",
+  },
+  {
+    icon: FiClipboard,
+    title: "Convocazioni e gare",
+    description: "Gestisci convocazioni, comunicazioni alle famiglie e distinte gara in PDF.",
+  },
+  {
+    icon: FiCreditCard,
+    title: "Quote e ricevute",
+    description: "Tariffe, rate, voucher, scadenze, pagamenti e ricevute digitali.",
+    href: "/software-contabilita-asd",
+  },
+  {
+    icon: FiBookOpen,
+    title: "Contabilità ASD",
+    description: "Prima nota, libro soci, collaboratori, movimenti e rendiconti economici.",
+    href: "/software-contabilita-asd",
+  },
+  {
+    icon: FiSmartphone,
+    title: "App per genitori",
+    description: "Comunicazioni, notifiche, documenti e informazioni sportive.",
+  },
+  {
+    icon: FiFolder,
+    title: "Archivio documentale",
+    description: "Documenti della società e degli atleti, organizzati in un unico spazio.",
+  },
+  {
+    icon: FiMonitor,
+    title: "Accesso web e mobile",
+    description: "Gestisci le attività da computer, smartphone e tablet.",
+  },
+];
 
 export default function HomeClient() {
+  const [demoOpen, setDemoOpen] = React.useState(false);
 
-  const [showDemoForm, setShowDemoForm] = React.useState(false);
+  const openDemo = () => setDemoOpen(true);
+  const mainRef = React.useRef<HTMLElement>(null);
+
+  React.useEffect(() => {
+
+    const root = mainRef.current;
+
+    if (!root || !("IntersectionObserver" in window)) return;
+
+    const motion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (motion.matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (!entry.isIntersecting) return;
+
+          observer.unobserve(entry.target);
+
+          if (motion.matches) return;
+
+          entry.target.animate(
+            [
+              { opacity: 0.4, transform: "translateY(16px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 550,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            }
+          );
+
+        });
+
+      },
+      { threshold: 0.12 }
+    );
+
+    root.querySelectorAll("[data-mc-reveal]").forEach(
+      element => observer.observe(element)
+    );
+
+    return () => observer.disconnect();
+
+  }, []);
 
   return (
-    <main className="bg-white text-gray-900">
-
-      
-{/* HERO */}
-<section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-sky-100">
-
-  {/* EFFETTI DI SFONDO */}
-  <div className="absolute -top-32 -right-32 w-96 h-96 bg-blue-200/40 rounded-full blur-3xl pointer-events-none" />
-  <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none" />
-
-  <div className="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-20 sm:pt-24 lg:pt-28 text-center">
-
-    {/* ETICHETTA */}
-    <div className="inline-flex items-center px-5 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold border border-blue-200">
-      ⚡ La piattaforma digitale per il tuo club
-    </div>
-
-    {/* TITOLO SEO */}
-    <h1 className="mt-8 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-gray-900">
-      Software gestionale per
-      <span className="block text-blue-600">
-        ASD e società sportive
-      </span>
-    </h1>
-
-    {/* DESCRIZIONE */}
-    <p className="mt-7 text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-      Atleti, allenamenti, convocazioni, pagamenti
-      e amministrazione in un&apos;unica piattaforma.
-      Semplifica il lavoro della tua società sportiva
-      con MaconClub.
-    </p>
-
-    {/* PULSANTI */}
-    <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-
-      <button
-        type="button"
-        onClick={() => setShowDemoForm(true)}
-        className="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-600/20 transition hover:-translate-y-1"
-      >
-        Richiedi una demo gratuita
-      </button>
-
-      <a
-        href="https://wa.me/393273213234"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="px-8 py-4 rounded-xl bg-white text-gray-900 border border-gray-200 font-bold shadow-sm hover:shadow-md transition hover:-translate-y-1"
-      >
-        Contattaci su WhatsApp
-      </a>
-
-    </div>
-
-    {/* PUNTI DI FORZA */}
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-gray-600">
-      <span>✓ Accessibile da web e app</span>
-      <span>✓ Pensato per le ASD</span>
-      <span>✓ Piani da 19€/mese</span>
-    </div>
-
-    {/* ANTEPRIMA SOFTWARE */}
-    <div className="mt-16 max-w-5xl mx-auto">
-
-      <div className="rounded-3xl bg-white p-3 sm:p-5 border border-blue-100 shadow-2xl shadow-blue-900/10">
-
-        <div className="flex items-center gap-2 pb-4 px-2">
-          <span className="w-3 h-3 rounded-full bg-red-400" />
-          <span className="w-3 h-3 rounded-full bg-yellow-400" />
-          <span className="w-3 h-3 rounded-full bg-green-400" />
-
-          <span className="ml-4 text-xs text-gray-400 font-medium">
-            MaconClub — Anteprima piattaforma
-          </span>
-        </div>
-
-        <img
-          src="/app-preview.png"
-          alt="Anteprima della piattaforma gestionale MaconClub"
-          className="w-full h-auto rounded-xl"
-        />
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-{/* SOCIETÀ SPORTIVE CHE UTILIZZANO MACONCLUB */}
-<section className="relative bg-white py-14 sm:py-16 border-b border-gray-100">
-  <div className="max-w-6xl mx-auto px-6 text-center">
-
-    <p className="text-sm font-bold uppercase tracking-[0.15em] text-blue-600">
-      Le società che ci hanno scelto
-    </p>
-
-    <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-gray-900">
-      MaconClub al fianco delle società sportive
-    </h2>
-
-    <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
-      Una piattaforma digitale per semplificare
-      l'organizzazione quotidiana di associazioni
-      e società sportive.
-    </p>
-
-    {/* LOGHI CLUB */}
-    <div className="mt-10 flex flex-wrap justify-center items-center gap-5 sm:gap-8">
-
-      {[
-        "/clubs/club-1.png",
-        "/clubs/club-2.png",
-        "/clubs/club-3.png",
-        "/clubs/club-4.png",
-        "/clubs/club-5.png",
-        "/clubs/club-6.png",
-        "/clubs/club-7.png",
-      ].map((logo, index) => (
-        <div
-          key={logo}
-          className="group w-20 h-20 sm:w-24 sm:h-24 rounded-2xl
-                     bg-white border border-gray-100 shadow-sm
-                     flex items-center justify-center p-3
-                     transition-all duration-300
-                     hover:-translate-y-1 hover:shadow-lg hover:border-blue-200"
-        >
-          <img
-            src={logo}
-            alt={`Società sportiva che utilizza MaconClub ${index + 1}`}
-            className="w-full h-full object-contain
-                       transition-transform duration-300
-                       group-hover:scale-110"
-            loading="lazy"
-          />
-        </div>
-      ))}
-
-    </div>
-
-  </div>
-</section>
-
-
-      
-{/* INTRO - SPORT E AMMINISTRAZIONE */}
-<section className="py-20 sm:py-24 bg-gray-50">
-  <div className="max-w-6xl mx-auto px-6">
-
-    {/* INTESTAZIONE */}
-    <div className="text-center max-w-4xl mx-auto">
-
-      <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">
-        UN'UNICA PIATTAFORMA
-      </span>
-
-      <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
-        Non è solo un gestionale sportivo.
-        <span className="block mt-2 text-blue-600">
-          È il cuore digitale della tua ASD.
-        </span>
-      </h2>
-
-      <p className="mt-7 text-lg text-gray-600 leading-relaxed">
-        MaconClub unisce l'organizzazione sportiva
-        alla gestione economica e amministrativa.
-        Una soluzione digitale per semplificare
-        il lavoro quotidiano di dirigenti,
-        allenatori e segreteria.
-      </p>
-
-    </div>
-
-    {/* DUE AREE PRINCIPALI */}
-    <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-      {/* GESTIONE SPORTIVA */}
-      <div className="group relative overflow-hidden bg-white rounded-3xl border border-blue-100 shadow-sm hover:shadow-xl transition-all duration-300 p-8 sm:p-10">
-
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blue-100/60 blur-3xl pointer-events-none" />
-
-        <div className="relative">
-
-          <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl">
-            ⚽
-          </div>
-
-          <h3 className="mt-7 text-2xl sm:text-3xl font-extrabold text-gray-900">
-            Gestione Sportiva
-          </h3>
-
-          <p className="mt-4 text-gray-600 leading-relaxed">
-            Tutto quello che serve per organizzare
-            atleti, squadre, allenatori e attività sportive
-            in modo semplice e centralizzato.
-          </p>
-
-          <ul className="mt-8 space-y-4 text-gray-700">
-            <li>✓ Anagrafiche atleti e gruppi</li>
-            <li>✓ Iscrizioni online e documentazione</li>
-            <li>✓ Calendario allenamenti e partite</li>
-            <li>✓ Presenze e convocazioni digitali</li>
-            <li>✓ Comunicazioni con le famiglie</li>
-          </ul>
-
-          <a
-            href="/gestionale-societa-sportiva"
-            className="inline-flex items-center mt-9 text-blue-600 font-bold hover:text-blue-800 transition"
-          >
-            Scopri la gestione sportiva
-            <span className="ml-2">→</span>
-          </a>
-
-        </div>
-      </div>
-
-      {/* GESTIONE AMMINISTRATIVA */}
-      <div className="group relative overflow-hidden bg-white rounded-3xl border border-green-100 shadow-sm hover:shadow-xl transition-all duration-300 p-8 sm:p-10">
-
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-green-100/60 blur-3xl pointer-events-none" />
-
-        <div className="relative">
-
-          <div className="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center text-3xl">
-            📊
-          </div>
-
-          <h3 className="mt-7 text-2xl sm:text-3xl font-extrabold text-gray-900">
-            Gestione Amministrativa
-          </h3>
-
-          <p className="mt-4 text-gray-600 leading-relaxed">
-            Organizza pagamenti, ricevute e movimenti
-            economici con strumenti dedicati
-            alla gestione amministrativa della tua ASD.
-          </p>
-
-          <ul className="mt-8 space-y-4 text-gray-700">
-            <li>✓ Quote sportive e pagamenti rateizzati</li>
-            <li>✓ Ricevute digitali in PDF</li>
-            <li>✓ Prima nota e movimenti economici</li>
-            <li>✓ Libro soci e documenti associativi</li>
-            <li>✓ Riepiloghi e rendiconti economici</li>
-          </ul>
-
-          <a
-            href="/software-contabilita-asd"
-            className="inline-flex items-center mt-9 text-green-700 font-bold hover:text-green-800 transition"
-          >
-            Scopri la gestione amministrativa
-            <span className="ml-2">→</span>
-          </a>
-
-        </div>
-      </div>
-
-    </div>
-
-    {/* COLLEGAMENTO SEO */}
-    <p className="mt-12 text-center text-gray-600 text-sm sm:text-base">
-      Scopri tutte le funzionalità del nostro{" "}
-      <a
-        href="/software-gestionale-asd"
-        className="text-blue-600 font-semibold underline hover:text-blue-800"
-      >
-        software gestionale per ASD e società sportive
-      </a>.
-    </p>
-
-    <p className="mt-4 text-center text-sm text-gray-500">
-      Le funzionalità disponibili dipendono dal piano MaconClub scelto.
-    </p>
-
-  </div>
-</section>
-
-
-{/* FEATURES - BENTO GRID */}
-<section
-  id="funzioni"
-  className="py-20 sm:py-24 bg-white"
->
-  <div className="max-w-6xl mx-auto px-6">
-
-    {/* INTESTAZIONE */}
-    <div className="max-w-3xl mx-auto text-center">
-
-      <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">
-        FUNZIONALITÀ MACONCLUB
-      </span>
-
-      <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900">
-        Tutto quello che serve
-        <span className="block text-blue-600">
-          alla tua società sportiva
-        </span>
-      </h2>
-
-      <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-        Dall'iscrizione degli atleti alle attività sportive,
-        fino alla gestione economica: MaconClub
-        centralizza gli strumenti della tua organizzazione.
-      </p>
-
-    </div>
-
-    {/* BENTO GRID */}
-    <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
-
-      {/* ATLETI - CARD GRANDE */}
-      <div className="md:col-span-2 relative overflow-hidden rounded-3xl bg-blue-600 text-white p-8 sm:p-10 min-h-64">
-
-        <div className="absolute -right-10 -bottom-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-
-        <div className="relative z-10">
-          <div className="text-4xl">👥</div>
-
-          <h3 className="mt-6 text-2xl sm:text-3xl font-extrabold">
-            Gestione atleti e iscrizioni online
-          </h3>
-
-          <p className="mt-4 text-blue-100 max-w-xl leading-relaxed">
-            Anagrafiche, gruppi, dati dei genitori,
-            documentazione e iscrizioni online
-            sempre organizzati in un unico sistema.
-          </p>
-
-          <a
-            href="/gestionale-societa-sportiva"
-            className="inline-block mt-7 font-bold text-white underline underline-offset-4 hover:text-blue-100"
-          >
-            Scopri di più →
-          </a>
-        </div>
-
-      </div>
-
-      {/* ALLENAMENTI */}
-      <div className="rounded-3xl bg-sky-50 border border-sky-100 p-8 hover:shadow-lg transition-all duration-300">
-
-        <div className="text-4xl">📅</div>
-
-        <h3 className="mt-6 text-xl font-extrabold text-gray-900">
-          Allenamenti e presenze
-        </h3>
-
-        <p className="mt-4 text-gray-600 leading-relaxed">
-          Calendari, sessioni di allenamento
-          e registrazione delle presenze
-          per organizzare le attività del club.
-        </p>
-
-      </div>
-
-      {/* CONVOCAZIONI */}
-      <div className="rounded-3xl bg-indigo-50 border border-indigo-100 p-8 hover:shadow-lg transition-all duration-300">
-
-        <div className="text-4xl">📣</div>
-
-        <h3 className="mt-6 text-xl font-extrabold text-gray-900">
-          Convocazioni e distinte gara
-        </h3>
-
-        <p className="mt-4 text-gray-600 leading-relaxed">
-          Seleziona gli atleti convocati,
-          invia comunicazioni alle famiglie
-          e prepara le distinte gara in PDF.
-        </p>
-
-      </div>
-
-      {/* PAGAMENTI - CARD GRANDE */}
-      <div className="md:col-span-2 relative overflow-hidden rounded-3xl bg-emerald-50 border border-emerald-100 p-8 sm:p-10">
-
-        <div className="absolute -right-12 -bottom-20 w-64 h-64 rounded-full bg-emerald-200/40 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10">
-          <div className="text-4xl">💳</div>
-
-          <h3 className="mt-6 text-2xl sm:text-3xl font-extrabold text-gray-900">
-            Pagamenti, rate e ricevute
-          </h3>
-
-          <p className="mt-4 text-gray-600 max-w-xl leading-relaxed">
-            Controlla la situazione economica degli atleti,
-            registra i versamenti, gestisci le scadenze
-            e genera ricevute in PDF.
-          </p>
-
-          <a
-            href="/software-contabilita-asd"
-            className="inline-block mt-7 font-bold text-green-700 underline underline-offset-4 hover:text-green-900"
-          >
-            Scopri la gestione economica →
-          </a>
-        </div>
-
-      </div>
-
-      {/* AREA GENITORI */}
-      <div className="rounded-3xl bg-orange-50 border border-orange-100 p-8 hover:shadow-lg transition-all duration-300">
-
-        <div className="text-4xl">📱</div>
-
-        <h3 className="mt-6 text-xl font-extrabold text-gray-900">
-          Area genitori
-        </h3>
-
-        <p className="mt-4 text-gray-600 leading-relaxed">
-          Informazioni sportive, documenti,
-          comunicazioni e notifiche
-          direttamente nell'app MaconClub.
-        </p>
-
-      </div>
-
-      {/* CONTABILITÀ */}
-      <div className="rounded-3xl bg-violet-50 border border-violet-100 p-8 hover:shadow-lg transition-all duration-300">
-
-        <div className="text-4xl">📊</div>
-
-        <h3 className="mt-6 text-xl font-extrabold text-gray-900">
-          Prima nota e libro soci
-        </h3>
-
-        <p className="mt-4 text-gray-600 leading-relaxed">
-          Strumenti amministrativi per gestire
-          movimenti economici, soci
-          e riepiloghi della tua associazione.
-        </p>
-
-      </div>
-
-      {/* DOCUMENTI */}
-      <div className="rounded-3xl bg-gray-50 border border-gray-200 p-8 hover:shadow-lg transition-all duration-300">
-
-        <div className="text-4xl">📁</div>
-
-        <h3 className="mt-6 text-xl font-extrabold text-gray-900">
-          Archivio documentale
-        </h3>
-
-        <p className="mt-4 text-gray-600 leading-relaxed">
-          Conserva e consulta documenti
-          degli atleti e della società,
-          organizzati in un archivio digitale.
-        </p>
-
-      </div>
-
-    </div>
-
-    {/* LINK PREZZI */}
-    <div className="mt-12 text-center">
-
-      <p className="text-sm text-gray-500">
-        Le funzionalità disponibili variano in base
-        al piano di abbonamento scelto.
-      </p>
-
-      <a
-        href="/prezzi"
-        className="inline-flex items-center mt-5 px-7 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition"
-      >
-        Confronta i piani MaconClub →
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-
-      
-{/* PRICING */}
-<section
-  id="prezzi"
-  className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 py-20 sm:py-24 px-6"
->
-  {/* EFFETTI SFONDO */}
-  <div className="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-  <div className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-sky-400/20 blur-3xl pointer-events-none" />
-
-  <div className="relative z-10 max-w-5xl mx-auto text-center text-white">
-
-    <span className="inline-block px-4 py-2 rounded-full bg-white/15 border border-white/20 text-sm font-semibold">
-      PIANI MACONCLUB
-    </span>
-
-    <h2 className="mt-7 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-      Digitalizza la tua ASD
-      <span className="block mt-2 text-blue-100">
-        a partire da 19€/mese
-      </span>
-    </h2>
-
-    <p className="mt-7 text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
-      Scegli il piano più adatto alla tua società sportiva.
-      Dalla gestione degli atleti fino agli strumenti
-      amministrativi avanzati, MaconClub cresce
-      insieme alle tue esigenze.
-    </p>
-
-    {/* PIANI DISPONIBILI */}
-    <div className="mt-10 flex flex-wrap justify-center gap-3">
-      {["BASE", "PLUS", "PRO", "ENTERPRISE"].map((plan) => (
-        <span
-          key={plan}
-          className="px-5 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-bold"
-        >
-          {plan}
-        </span>
-      ))}
-    </div>
-
-    {/* AZIONI */}
-    <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
-
-      <a
-        href="/prezzi"
-        className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-blue-700 font-bold shadow-lg hover:bg-blue-50 transition text-center"
-      >
-        Scopri i piani e i prezzi →
-      </a>
-
-      <button
-        type="button"
-        onClick={() => setShowDemoForm(true)}
-        className="w-full sm:w-auto px-8 py-4 rounded-xl border border-white/40 bg-white/10 text-white font-bold hover:bg-white/20 transition"
-      >
-        Richiedi una demo gratuita
-      </button>
-
-    </div>
-
-    <p className="mt-7 text-sm text-blue-100/80">
-      Le funzionalità disponibili variano in base al piano scelto.
-      I moduli aggiuntivi prevedono costi separati.
-    </p>
-
-  </div>
-</section>
-
-      
-{/* ABOUT - MACONSERVICE */}
-<section
-  id="chi-siamo"
-  className="relative overflow-hidden py-20 sm:py-24 bg-gray-50"
->
-  <div className="max-w-6xl mx-auto px-6">
-
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-      {/* CONTENUTO */}
-      <div>
-
-        <span className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">
-          SVILUPPATO DA MACONSERVICE
-        </span>
-
-        <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900">
-          Tecnologia e innovazione
-          <span className="block text-blue-600">
-            al servizio dello sport
-          </span>
-        </h2>
-
-        <p className="mt-7 text-lg text-gray-600 leading-relaxed">
-          MaconClub nasce dall'esperienza di{" "}
-          <strong className="text-gray-900">
-            MaconService
-          </strong>
-          , realtà specializzata nello sviluppo
-          di soluzioni digitali, applicazioni
-          e piattaforme software.
-        </p>
-
-        <p className="mt-5 text-gray-600 leading-relaxed">
-          Il nostro obiettivo è offrire alle associazioni
-          e alle società sportive uno strumento
-          professionale, accessibile e in continua
-          evoluzione, capace di semplificare
-          le attività quotidiane.
-        </p>
-
-        <a
-          href="https://www.maconservice.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center mt-8 px-7 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition"
-        >
-          Scopri MaconService
-          <span className="ml-2">↗</span>
-        </a>
-
-      </div>
-
-      {/* CARD IDENTITÀ */}
-      <div className="relative">
-
-        <div className="absolute -top-10 -right-10 w-60 h-60 bg-blue-200/40 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative bg-white rounded-3xl border border-gray-100 shadow-xl p-8 sm:p-10">
-
-          <div className="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl">
-            💻
-          </div>
-
-          <h3 className="mt-7 text-2xl font-extrabold text-gray-900">
-            MaconService
-          </h3>
-
-          <p className="mt-3 text-gray-600">
-            Soluzioni digitali su misura
-            per imprese, professionisti
-            e organizzazioni sportive.
-          </p>
-
-          <div className="mt-8 space-y-5 border-t border-gray-100 pt-7">
-
-            <div className="flex items-start gap-3">
-              <span className="text-blue-600 text-xl">✓</span>
-              <div>
-                <h4 className="font-bold text-gray-900">
-                  Sviluppo software
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Piattaforme gestionali e applicazioni digitali.
-                </p>
-              </div>
+    <main ref={mainRef} className="bg-white text-slate-900">
+
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[#0b1930] text-white">
+        <div className="pointer-events-none absolute -right-36 -top-36 h-[500px] w-[500px] rounded-full bg-blue-600/25 blur-[100px]" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 py-9 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:py-24">
+
+          <div data-mc-reveal>
+            <p className="mb-3 text-sm font-semibold text-sky-300 sm:mb-5">
+              La piattaforma digitale per il tuo club
+            </p>
+
+            <h1 className="text-[2.1rem] font-extrabold leading-[1.12] tracking-tight sm:text-5xl xl:text-6xl">
+              Software gestionale per{" "}
+              <span className="text-sky-300">
+                ASD e società sportive
+              </span>
+            </h1>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed sm:mt-6 sm:text-lg text-slate-300">
+              Atleti, allenamenti, pagamenti, ricevute
+              e amministrazione. Tutta la tua società
+              sportiva, in un&apos;unica piattaforma.
+            </p>
+
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                onClick={openDemo}
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold sm:py-4 text-white transition hover:bg-blue-500"
+              >
+                Richiedi una demo gratuita
+                <FiArrowRight />
+              </button>
+
+              <Link
+                href="/prezzi"
+                className="inline-flex items-center justify-center rounded-xl border border-white/25 px-6 py-3 font-semibold sm:py-4 transition hover:bg-white/10"
+              >
+                Scopri i piani
+              </Link>
             </div>
 
-            <div className="flex items-start gap-3">
-              <span className="text-blue-600 text-xl">✓</span>
-              <div>
-                <h4 className="font-bold text-gray-900">
-                  Applicazioni mobile
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Soluzioni accessibili da smartphone e tablet.
-                </p>
-              </div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 sm:mt-7 sm:gap-y-3 text-sm text-slate-300">
+              {["Da 19€/mese", "Web, iOS e Android"].map((item) => (
+                <span key={item} className="inline-flex items-center gap-2">
+                  <FiCheckCircle className="text-sky-300" />
+                  {item}
+                </span>
+              ))}
             </div>
-
-            <div className="flex items-start gap-3">
-              <span className="text-blue-600 text-xl">✓</span>
-              <div>
-                <h4 className="font-bold text-gray-900">
-                  Evoluzione continua
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Nuove funzionalità e miglioramenti
-                  per accompagnare la crescita dei clienti.
-                </p>
-              </div>
-            </div>
-
           </div>
 
+          <ProductShowcase />
         </div>
+      </section>
 
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-     
-
-
-{/* DOWNLOAD APP */}
-<section className="relative overflow-hidden bg-white py-20 sm:py-24 px-6">
-
-  <div className="max-w-6xl mx-auto">
-
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-800 px-6 py-14 sm:p-16 text-white">
-
-      {/* EFFETTI SFONDO */}
-      <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-28 -left-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
-
-        {/* CONTENUTO */}
-        <div>
-
-          <span className="inline-flex items-center rounded-full bg-white/10 border border-white/20 px-4 py-2 text-sm font-semibold text-blue-100">
-            MACONCLUB MOBILE
-          </span>
-
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            La tua società sportiva
-            <span className="block text-sky-300">
-              sempre con te.
-            </span>
+      {/* SOCIETA CLIENTI */}
+      <section className="border-b border-slate-200 py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            Le società sportive che ci hanno scelto
           </h2>
 
-          <p className="mt-6 text-lg text-blue-100 leading-relaxed">
-            Accedi alle funzionalità MaconClub anche
-            dal tuo smartphone. Dirigenti, allenatori
-            e genitori possono consultare le informazioni
-            della società e utilizzare gli strumenti
-            disponibili per il proprio ruolo.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3 text-sm text-blue-100">
-            <span className="rounded-full bg-white/10 px-4 py-2">
-              ✓ iPhone
-            </span>
-            <span className="rounded-full bg-white/10 px-4 py-2">
-              ✓ Android
-            </span>
-            <span className="rounded-full bg-white/10 px-4 py-2">
-              ✓ Accesso web
-            </span>
-          </div>
-
-          {/* STORE */}
-          <div className="mt-10 flex flex-col sm:flex-row items-start gap-4">
-
-            <a
-              href="https://apps.apple.com/it/app/maconclub/id6757656386"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Scarica MaconClub da App Store"
-              className="inline-flex hover:scale-105 transition-transform"
-            >
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-5 sm:gap-9">
+            {Array.from({ length: 7 }, (_, index) => (
               <img
-                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                alt="Scarica su App Store"
-                className="h-14 w-auto"
+                key={index}
+                src={`/clubs/club-${index + 1}.png`}
+                alt={`Società sportiva cliente MaconClub ${index + 1}`}
                 loading="lazy"
+                className="h-16 w-16 object-contain sm:h-20 sm:w-20"
               />
-            </a>
-
-            <a
-              href="https://play.google.com/store/apps/details?id=com.maconclub.maconclub&pcampaignid=web_share"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Scarica MaconClub da Google Play"
-              className="inline-flex hover:scale-105 transition-transform"
-            >
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                alt="Disponibile su Google Play"
-                className="h-14 w-auto"
-                loading="lazy"
-              />
-            </a>
-
+            ))}
           </div>
-
         </div>
+      </section>
 
-        {/* PRESENTAZIONE MOBILE */}
-        <div className="flex justify-center">
+      {/* FUNZIONALITA */}
+      <section id="funzioni" className="scroll-mt-24 bg-[#f5f8fc] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
-          <div className="relative w-full max-w-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Tutto quello che serve alla tua società sportiva
+            </h2>
 
-            <div className="absolute inset-6 rounded-full bg-blue-400/20 blur-3xl" />
+            <p className="mt-4 text-lg leading-relaxed text-slate-600">
+              Dalla gestione degli atleti alla contabilità
+              della tua ASD. Meno strumenti separati,
+              più organizzazione.
+            </p>
+          </div>
 
-            <div className="relative mx-auto w-64 sm:w-72 rounded-[3rem] border-[8px] border-gray-800 bg-gray-900 p-3 shadow-2xl">
-
-              <div className="mx-auto mb-5 h-5 w-24 rounded-full bg-black" />
-
-              <div className="flex min-h-[380px] flex-col items-center justify-center rounded-[2rem] bg-gradient-to-b from-blue-600 to-blue-900 px-6 text-center">
-
-                <img
-                  src="/logo-bianco.png"
-                  alt="Logo MaconClub"
-                  className="h-20 w-20 object-contain"
-                />
-
-                <h3 className="mt-6 text-2xl font-extrabold">
-                  MaconClub
-                </h3>
-
-                <p className="mt-3 text-sm text-blue-100">
-                  La tua società sportiva
-                  sempre a portata di mano
-                </p>
-
-                <div className="mt-8 w-full rounded-xl bg-white/15 px-5 py-3 text-sm font-semibold">
-                  Sport e amministrazione
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map(({ icon: Icon, title, description, href }) => (
+              <article
+                key={title}
+                data-mc-reveal
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:border-blue-200 hover:shadow-lg motion-safe:hover:-translate-y-1"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Icon size={24} />
                 </div>
 
+                <h3 className="mt-5 text-lg font-bold">{title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  {description}
+                </p>
+
+                {href && (
+                  <Link
+                    href={href}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600"
+                  >
+                    Scopri di più <FiArrowRight />
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-slate-500">
+              Le funzionalità disponibili dipendono dal piano scelto.
+            </p>
+            <Link
+              href="/software-gestionale-asd"
+              className="inline-flex items-center gap-2 font-semibold text-blue-600"
+            >
+              Scopri tutte le funzionalità <FiArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MODULI AGGIUNTIVI */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Fai crescere le possibilità del tuo club
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-slate-600">
+            Estendi MaconClub con i moduli dedicati alla
+            comunicazione e ai pagamenti online.
+          </p>
+
+          <div className="mt-9 grid gap-6 md:grid-cols-2">
+
+            <article data-mc-reveal className="transition duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1 rounded-3xl border border-emerald-200 bg-emerald-50 p-7 sm:p-9">
+              <FaWhatsapp size={42} className="text-emerald-700" />
+              <h3 className="mt-5 text-2xl font-bold">
+                Comunicazioni WhatsApp
+              </h3>
+              <p className="mt-4 leading-relaxed text-slate-600">
+                Invia comunicazioni direttamente alle famiglie,
+                con strumenti integrati e monitoraggio
+                dello stato di consegna dei messaggi.
+              </p>
+            
+              <a
+                href="/whatsapp-business"
+                className="mt-5 inline-flex font-semibold text-blue-600 hover:underline"
+              >
+                Scopri il modulo WhatsApp →
+              </a>
+</article>
+
+            <article data-mc-reveal className="transition duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1 rounded-3xl border border-blue-200 bg-blue-50 p-7 sm:p-9">
+              <FaPaypal size={42} className="text-blue-700" />
+              <h3 className="mt-5 text-2xl font-bold">
+                Pagamenti online con PayPal
+              </h3>
+              <p className="mt-4 leading-relaxed text-slate-600">
+                Consenti alle famiglie di pagare le quote
+                sportive online, semplificando la gestione
+                dei versamenti.
+              </p>
+            
+              <a
+                href="/pagamenti-online-paypal"
+                className="mt-5 inline-flex font-semibold text-blue-600 hover:underline"
+              >
+                Scopri i pagamenti online →
+              </a>
+</article>
+          </div>
+
+          <p className="mt-5 text-sm text-slate-500">
+            Disponibilità e costi dei moduli dipendono
+            dal piano e dalle condizioni di attivazione.
+          </p>
+
+          <Link
+            href="/prezzi"
+            className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-600"
+          >
+            Scopri piani e moduli <FiArrowRight />
+          </Link>
+        </div>
+      </section>
+
+      {/* APP MOBILE */}
+      <section className="bg-[#0b1930] py-16 text-white sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              La tua società sportiva, sempre con te.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-300">
+              Dirigenti, allenatori e genitori possono accedere
+              a MaconClub da smartphone, consultando
+              informazioni e funzionalità dedicate
+              al proprio ruolo.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://apps.apple.com/it/app/maconclub/id6757656386"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/25 px-5 py-3 transition hover:bg-white/10"
+              >
+                <FaApple size={30} />
+                <span>
+                  <span className="block text-xs text-slate-300">Scarica su</span>
+                  <span className="font-semibold">App Store</span>
+                </span>
+              </a>
+
+              <a
+                href="https://play.google.com/store/apps/details?id=com.maconclub.maconclub&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/25 px-5 py-3 transition hover:bg-white/10"
+              >
+                <FaGooglePlay size={26} />
+                <span>
+                  <span className="block text-xs text-slate-300">Disponibile su</span>
+                  <span className="font-semibold">Google Play</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <MobileShowcase />
+
+        </div>
+      </section>
+
+      {/* PREZZI */}
+      <section id="prezzi" className="scroll-mt-24 bg-[#f5f8fc] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div data-mc-reveal className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-12">
+
+            <div className="grid items-center gap-8 lg:grid-cols-2">
+              <div>
+                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Digitalizza la tua ASD
+                </h2>
+
+                <p className="mt-4 leading-relaxed text-slate-600">
+                  Quattro piani per accompagnare la crescita
+                  della tua organizzazione sportiva.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["BASE", "PLUS", "PRO", "ENTERPRISE"].map((plan) => (
+                    <span
+                      key={plan}
+                      className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700"
+                    >
+                      {plan}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gray-500" />
+              <div className="lg:border-l lg:border-slate-200 lg:pl-10">
+                <p className="text-sm text-slate-500">A partire da</p>
+                <p className="mt-2 text-5xl font-extrabold text-blue-600">
+                  19€
+                  <span className="text-lg font-medium text-slate-500">/mese</span>
+                </p>
 
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href="/prezzi"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+                  >
+                    Confronta i piani <FiArrowRight />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={openDemo}
+                    className="rounded-xl border border-slate-200 px-5 py-3 font-semibold hover:bg-slate-50"
+                  >
+                    Richiedi demo
+                  </button>
+                </div>
+              </div>
             </div>
 
           </div>
-
         </div>
+      </section>
 
-      </div>
+      {/* ASSISTENZA E MACONSERVICE */}
+      <section id="chi-siamo" className="scroll-mt-24 py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-2">
 
-    </div>
+          <div>
+            <FiHelpCircle size={30} className="text-blue-600" />
+            <h2 className="mt-4 text-2xl font-bold">
+              Sempre al tuo fianco
+            </h2>
+            <p className="mt-3 text-slate-600">
+              Guide, videotutorial e documentazione
+              per imparare a utilizzare MaconClub.
+            </p>
+            <Link
+              href="/help"
+              className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-600"
+            >
+              Accedi all&apos;Help Center <FiArrowRight />
+            </Link>
+          </div>
 
-  </div>
-</section>
+          <div>
+            <FiMonitor size={30} className="text-blue-600" />
+            <h2 className="mt-4 text-2xl font-bold">
+              Sviluppato da MaconService
+            </h2>
+            <p className="mt-3 text-slate-600">
+              Tecnologia, sviluppo software e innovazione
+              digitale per organizzazioni sportive.
+            </p>
+            <a
+              href="https://www.maconservice.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-600"
+            >
+              Scopri MaconService <FiArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </section>
 
+      {/* CTA FINALE */}
+      <section className="border-t border-slate-200 bg-blue-50 py-14">
+        <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
+          <h2 className="text-3xl font-extrabold">
+            Scopri cosa può fare MaconClub per la tua ASD.
+          </h2>
 
-      
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={openDemo}
+              className="rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white hover:bg-blue-700"
+            >
+              Richiedi una demo gratuita
+            </button>
+            <a
+              href="https://wa.me/393273213234"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-6 py-4 font-semibold text-emerald-700"
+            >
+              <FaWhatsapp size={22} />
+              Contattaci su WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
 
       <DemoModal
-        open={showDemoForm}
-        onClose={() => setShowDemoForm(false)}
+        open={demoOpen}
+        onClose={() => setDemoOpen(false)}
       />
-
     </main>
   );
 }

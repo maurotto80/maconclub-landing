@@ -43,6 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  mainPages.push(
+    {
+      url: `${baseUrl}/whatsapp-business`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/pagamenti-online-paypal`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }
+  );
+
   // Categorie che contengono almeno una guida
   const categoryPages: MetadataRoute.Sitemap =
     helpCategories

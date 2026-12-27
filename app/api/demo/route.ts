@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
 
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: "Demo MaconClub <demo@maconclub.com>",
       to: "info@maconclub.com",
       subject: "Nuova richiesta Demo MaconClub",
@@ -54,6 +54,15 @@ export async function POST(req: Request) {
         <p><strong>Telefono:</strong> ${telefono || "-"}</p>
       `,
     });
+
+    if (sendError) {
+      console.error("Errore Resend:", sendError.name, sendError.message);
+
+      return NextResponse.json(
+        { error: "Invio email non riuscito" },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ success: true });
 

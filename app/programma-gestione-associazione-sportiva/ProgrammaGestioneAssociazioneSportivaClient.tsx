@@ -4,22 +4,22 @@
 
 import React from "react";
 import DemoModal from "@/components/DemoModal";
+import MarketingPageHero from "@/components/MarketingPageHero";
 
 export default function ProgrammaGestioneAssociazioneSportivaClient() {
   const [showDemoForm, setShowDemoForm] = React.useState(false);
 
   return (
-    <main className="bg-white text-gray-900">
+    <main className="mc-commercial-page bg-white text-slate-900">
 
       {/* HERO */}
-      <section className="py-20 text-center px-6 bg-gradient-to-b from-blue-50 to-white">
-        <div className="max-w-4xl mx-auto">
+      <MarketingPageHero desktop="dashboard-desktop" mobile="whatsapp-mobile" alt="Gestione e comunicazioni della societa sportiva">
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          <h1 className="text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white">
 Programma per gestione associazione sportiva: organizza atleti, pagamenti e attività
 </h1>
 
-          <p className="mt-6 text-lg text-gray-700">
+          <p className="mt-5 text-base leading-relaxed text-slate-300">
 Gestire una associazione sportiva richiede il controllo di molte attività:
 iscrizioni, quote associative, presenze agli allenamenti,
 comunicazioni con genitori e documentazione degli atleti.
@@ -38,11 +38,11 @@ riducendo errori e migliorando l’organizzazione della società.
             </button>
           </div>
 
-        </div>
-      </section>
+        
+      </MarketingPageHero>
 
       {/* PROBLEMI COMUNI */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-12 sm:py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -67,7 +67,7 @@ Questo spesso porta a:
       </section>
 
       {/* COSA FA UN PROGRAMMA */}
-      <section className="py-20 px-6 bg-gray-50">
+      <section className="py-12 sm:py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -94,7 +94,7 @@ che quelle amministrative.
       </section>
 
       {/* GESTIONE QUOTE */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-12 sm:py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -114,7 +114,7 @@ senza errori manuali.
       </section>
 
       {/* COMUNICAZIONI */}
-      <section className="py-20 px-6 bg-gray-50">
+      <section className="py-12 sm:py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -133,7 +133,7 @@ o messaggi centralizzati.
       </section>
 
       {/* VANTAGGI */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-12 sm:py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -152,7 +152,7 @@ Vantaggi di utilizzare un programma gestionale
       </section>
 
       {/* CTA */}
-      <section className="py-20 text-center px-6">
+      <section className="py-12 sm:py-16 text-center px-6">
         <div className="max-w-3xl mx-auto">
 
           <h2 className="text-3xl font-extrabold">
@@ -177,7 +177,7 @@ delle associazioni sportive dilettantistiche.
       </section>
 
       {/* SEO LINKS */}
-      <section className="py-20 bg-gray-50 px-6">
+      <section className="py-12 sm:py-16 bg-gray-50 px-6">
         <div className="max-w-5xl mx-auto text-center">
 
           <h2 className="text-3xl font-bold">

@@ -4,22 +4,22 @@
 
 import React from "react";
 import DemoModal from "@/components/DemoModal";
+import MarketingPageHero from "@/components/MarketingPageHero";
 
 export default function GestionaleAsdClient() {
   const [showDemoForm, setShowDemoForm] = React.useState(false);
 
   return (
-    <main className="bg-white text-gray-900">
+    <main className="mc-commercial-page bg-white text-slate-900">
 
       {/* HERO */}
-      <section className="py-20 text-center px-6 bg-gradient-to-b from-blue-50 to-white">
-        <div className="max-w-4xl mx-auto">
+      <MarketingPageHero desktop="dashboard-desktop" mobile="sport-mobile" alt="Gestionale MaconClub per associazioni sportive">
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          <h1 className="text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white">
 Gestionale per ASD: come gestire una associazione sportiva in modo digitale
 </h1>
 
-          <p className="mt-6 text-lg text-gray-700">
+          <p className="mt-5 text-base leading-relaxed text-slate-300">
 Gestire una associazione sportiva dilettantistica può
 diventare complesso quando atleti, pagamenti,
 allenamenti e documenti vengono gestiti con fogli Excel
@@ -41,10 +41,10 @@ calendari, pagamenti, ricevute fiscali e contabilità.
             </button>
           </div>
 
-        </div>
-      </section>
+        
+      </MarketingPageHero>
       {/* COSA È UN GESTIONALE ASD */}
-<section className="py-20 px-6 bg-white">
+<section className="py-12 sm:py-16 px-6 bg-white">
   <div className="max-w-4xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
@@ -69,7 +69,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* GESTIONE ATLETI */}
-      <section className="py-20 px-6">
+      <section className="py-12 sm:py-16 px-6">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -88,7 +88,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* PAGAMENTI */}
-      <section className="py-20 bg-gray-50 px-6">
+      <section className="py-12 sm:py-16 bg-gray-50 px-6">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -107,7 +107,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* ALLENAMENTI */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-12 sm:py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -126,7 +126,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* AMMINISTRAZIONE */}
-      <section className="py-20 bg-gray-50 px-6">
+      <section className="py-12 sm:py-16 bg-gray-50 px-6">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -145,7 +145,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* VANTAGGI */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-12 sm:py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
 
           <h2 className="text-3xl font-bold text-center">
@@ -163,7 +163,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
       </section>
 
       {/* A CHI SERVE */}
-<section className="py-20 bg-gray-50 px-6">
+<section className="py-12 sm:py-16 bg-gray-50 px-6">
   <div className="max-w-4xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
@@ -182,7 +182,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 </section>
 
 {/* FAQ GESTIONALE ASD */}
-<section className="py-20 px-6 bg-white">
+<section className="py-12 sm:py-16 px-6 bg-white">
   <div className="max-w-4xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
@@ -222,7 +222,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* CTA */}
-      <section className="py-20 text-center px-6">
+      <section className="py-12 sm:py-16 text-center px-6">
         <div className="max-w-3xl mx-auto">
 
           <h2 className="text-3xl font-extrabold">
@@ -243,7 +243,7 @@ calendari, pagamenti, ricevute fiscali e contabilità.
 
 
       {/* LINKING SEO */}
-      <section className="py-20 bg-gray-50 px-6">
+      <section className="py-12 sm:py-16 bg-gray-50 px-6">
         <div className="max-w-5xl mx-auto text-center">
 
           <h2 className="text-3xl font-bold">

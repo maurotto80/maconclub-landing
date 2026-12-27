@@ -142,14 +142,14 @@ export default function RootLayout({
           title="Scrivici su WhatsApp"
           className="
             fixed
-            bottom-5
-            right-5
+            bottom-4
+            right-4
             sm:bottom-7
             sm:right-7
             z-50
             flex
-            h-14
-            w-14
+            h-12
+            w-12
             sm:h-16
             sm:w-16
             items-center
@@ -168,7 +168,7 @@ export default function RootLayout({
             focus-visible:outline-green-600
           "
         >
-          <FaWhatsapp className="text-3xl sm:text-4xl" />
+          <FaWhatsapp className="text-2xl sm:text-4xl" />
         </a>
 
       </body>

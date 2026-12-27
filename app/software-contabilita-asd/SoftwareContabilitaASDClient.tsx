@@ -5,22 +5,22 @@
 
 import React from "react";
 import DemoModal from "@/components/DemoModal";
+import MarketingPageHero from "@/components/MarketingPageHero";
 
 export default function SoftwareContabilitaASDClient() {
   const [showDemoForm, setShowDemoForm] = React.useState(false);
 
   return (
-    <main className="bg-white text-gray-900">
+    <main className="mc-commercial-page bg-white text-slate-900">
 
       {/* HERO */}
-      <section className="py-20 text-center px-6 bg-gradient-to-b from-green-50 to-white">
-        <div className="max-w-4xl mx-auto">
+      <MarketingPageHero desktop="gestione-desktop" alt="Gestione economica e amministrativa MaconClub">
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          <h1 className="text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white">
   Software per la contabilità delle ASD e associazioni sportive
 </h1>
 
-          <p className="mt-6 text-lg text-gray-700">
+          <p className="mt-5 text-base leading-relaxed text-slate-300">
   La <strong>gestione economica e amministrativa delle ASD</strong>
   {" "}richiede organizzazione, precisione e strumenti affidabili.
 
@@ -43,12 +43,12 @@ export default function SoftwareContabilitaASDClient() {
             </button>
           </div>
 
-        </div>
-      </section>
+        
+      </MarketingPageHero>
 
       
 {/* FUNZIONALITÀ CONTABILI */}
-<section className="py-20 px-6 bg-white">
+<section className="py-12 sm:py-16 px-6 bg-white">
   <div className="max-w-6xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
@@ -152,7 +152,7 @@ export default function SoftwareContabilitaASDClient() {
 
 
      {/* GESTIONE ECONOMICA ASD */}
-<section className="py-20 bg-gray-50 px-6">
+<section className="py-12 sm:py-16 bg-gray-50 px-6">
   <div className="max-w-5xl mx-auto">
 
     <h2 className="text-3xl font-bold text-center">
@@ -210,7 +210,7 @@ export default function SoftwareContabilitaASDClient() {
 </section>
 
       {/* CTA */}
-<section className="py-20 bg-green-50 text-center px-6">
+<section className="py-12 sm:py-16 bg-green-50 text-center px-6">
   <div className="max-w-3xl mx-auto">
 
     <h2 className="text-3xl sm:text-4xl font-extrabold">
@@ -241,7 +241,7 @@ export default function SoftwareContabilitaASDClient() {
   </div>
 </section>
       {/* APPROFONDIMENTI SEO */}
-<section className="py-20 bg-gray-50 px-6">
+<section className="py-12 sm:py-16 bg-gray-50 px-6">
   <div className="max-w-5xl mx-auto text-center">
 
     <h2 className="text-3xl font-bold">

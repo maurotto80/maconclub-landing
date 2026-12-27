@@ -84,94 +84,132 @@ const articles = helpArticles.filter(
 );
 
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <main className="min-h-screen bg-slate-50">
 
-      <section className="bg-blue-600 text-white py-16">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white">
+
+        <div className="mx-auto max-w-6xl px-6 py-12">
 
           <Link
             href="/help"
-            className="text-blue-100 hover:text-white"
+            className="text-sm font-medium text-blue-300 hover:text-white"
           >
-            ← Torna al Centro Assistenza
+            &larr; Centro Assistenza
           </Link>
 
-          <div className="mt-6 text-6xl">
-            {category.emoji}
+          <div className="mt-7 flex items-center gap-4">
+
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-3xl">
+              {category.emoji}
+            </div>
+
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {category.title}
+            </h1>
+
           </div>
 
-          <h1 className="mt-4 text-4xl font-extrabold">
-            {category.title}
-          </h1>
-
-          <p className="mt-4 text-blue-100 text-lg">
-            Guide, tutorial, immagini e video relativi alla sezione{" "}
-            <strong>{category.title}</strong>.
+          <p className="mt-4 text-slate-300">
+            Guide e videotutorial dedicati a {category.title}.
           </p>
 
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6">
 
-          <div className="bg-white rounded-3xl shadow p-10">
+        <div className="flex items-center justify-between gap-4">
 
-            <h2 className="text-2xl font-bold">
-              Guide disponibili
-            </h2>
+          <h2 className="text-2xl font-bold text-slate-900">
+            Guide disponibili
+          </h2>
 
-            {articles.length === 0 ? (
-  <p className="mt-4 text-gray-600">
-    Nessuna guida disponibile al momento.
-  </p>
-) : (
-  <div className="mt-8 grid gap-6 md:grid-cols-2">
-    {articles.map((article) => (
-      <Link
-  key={article.slug}
-  href={`/help/${categorySlug}/${article.slug}`}
-  className="block overflow-hidden rounded-2xl border border-gray-200
-             bg-white transition hover:border-blue-400 hover:shadow-lg"
->
-  {article.thumbnailUrl ? (
-    <div className="relative h-56 w-full bg-gray-100">
-      <Image
-        src={article.thumbnailUrl}
-        alt={article.title}
-        fill
-        className="object-cover"
-      />
-    </div>
-  ) : (
-    <div className="flex h-56 items-center justify-center bg-gray-100 text-5xl">
-      🎥
-    </div>
-  )}
+          <span className="text-sm text-slate-500">
+            {articles.length} risultati
+          </span>
 
-  <div className="p-6">
-    <h3 className="text-xl font-bold text-gray-900">
-      {article.title}
-    </h3>
+        </div>
 
-    <p className="mt-3 text-gray-600">
-      {article.description}
-    </p>
+        {articles.length === 0 ? (
 
-    <div className="mt-5 font-semibold text-blue-600">
-      Guarda il tutorial →
-    </div>
-  </div>
-</Link>
-    ))}
-  </div>
-)}
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+
+            <h3 className="text-lg font-bold text-slate-900">
+              Guide in preparazione
+            </h3>
+
+            <p className="mt-3 text-sm text-slate-600">
+              Nessuna guida disponibile al momento.
+            </p>
+
+            <Link
+              href="/help"
+              className="mt-5 inline-block font-semibold text-blue-600"
+            >
+              Esplora le altre categorie &rarr;
+            </Link>
 
           </div>
 
-        </div>
-      </section>
+        ) : (
 
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+            {articles.map((article) => (
+
+              <Link
+                key={article.slug}
+                href={`/help/${categorySlug}/${article.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl"
+              >
+
+                <div className="relative aspect-video overflow-hidden bg-slate-200">
+
+                  {article.thumbnailUrl ? (
+                    <Image
+                      src={article.thumbnailUrl}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-4xl text-blue-600">
+                      &#9654;
+                    </div>
+                  )}
+
+                  {article.videoUrl && (
+                    <div className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg">
+                      &#9654;
+                    </div>
+                  )}
+
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+
+                  <h3 className="text-lg font-bold leading-snug text-slate-900">
+                    {article.title}
+                  </h3>
+
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                    {article.description}
+                  </p>
+
+                  <div className="mt-5 text-sm font-semibold text-blue-600">
+                    {article.videoUrl ? "Guarda il tutorial" : "Leggi la guida"} &rarr;
+                  </div>
+
+                </div>
+              </Link>
+
+            ))}
+
+          </div>
+        )}
+
+      </section>
     </main>
   );
 }

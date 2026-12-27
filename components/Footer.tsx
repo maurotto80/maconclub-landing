@@ -1,80 +1,155 @@
-//components/Footer.tsx
+import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
 
+const solutions = [
+  { label: "Software ASD", href: "/software-gestionale-asd" },
+  { label: "Società sportive", href: "/gestionale-societa-sportiva" },
+  { label: "Contabilità ASD", href: "/software-contabilita-asd" },
+  { label: "Prezzi e piani", href: "/prezzi" },
+];
 
+const services = [
+  { label: "WhatsApp Business", href: "/whatsapp-business" },
+  { label: "Pagamenti online PayPal", href: "/pagamenti-online-paypal" },
+  { label: "Help Center", href: "/help" },
+];
 
 export default function Footer() {
+
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white px-6 py-12">
 
-      {/* EFFETTI DI SFONDO */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-28 -left-24 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl pointer-events-none" />
+    <footer className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white">
 
-      <div className="relative z-10 max-w-6xl mx-auto text-center">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
 
-        {/* BRAND */}
-        <h2 className="text-2xl font-extrabold tracking-tight">
-          MaconClub
-        </h2>
+      <div className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
 
-        <p className="mt-2 text-sm text-blue-100">
-          Il gestionale digitale per ASD e società sportive
-        </p>
+      <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-12">
 
-        {/* SEPARATORE */}
-        <div className="w-16 h-1 bg-white/40 rounded-full mx-auto mt-6" />
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 md:gap-8">
 
-        {/* CONTATTI */}
-        <div className="mt-7 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-8 text-sm">
+          <div className="col-span-2 md:col-span-1">
 
-          <a
-            href="mailto:info@maconclub.com"
-            className="text-white hover:text-blue-200 transition"
-          >
-            ✉️ info@maconclub.com
-          </a>
+            <Link
+              href="/"
+              className="text-2xl font-extrabold tracking-tight text-white"
+            >
+              MaconClub
+            </Link>
 
-          <a
-            href="https://wa.me/393273213234"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:text-blue-200 transition"
-          >
-            📱 +39 327 321 3234
-          </a>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-blue-100">
+              Il gestionale digitale per ASD e societ&agrave; sportive.
+            </p>
+
+            <p className="mt-4 text-xs text-blue-100">
+              Sviluppato da MaconService
+            </p>
+
+          </div>
+
+          <nav aria-label="Soluzioni MaconClub">
+
+            <h2 className="text-sm font-bold text-white">
+              Soluzioni
+            </h2>
+
+            <ul className="mt-4 space-y-3">
+
+              {solutions.map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-blue-100 transition hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+
+            </ul>
+
+          </nav>
+
+          <nav aria-label="Servizi MaconClub">
+
+            <h2 className="text-sm font-bold text-white">
+              Moduli e assistenza
+            </h2>
+
+            <ul className="mt-4 space-y-3">
+
+              {services.map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-blue-100 transition hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+
+            </ul>
+
+          </nav>
+
+          <div className="col-span-2 md:col-span-1">
+
+            <h2 className="text-sm font-bold text-white">
+              Contattaci
+            </h2>
+
+            <a
+              href="mailto:info@maconclub.com"
+              className="mt-4 flex items-center gap-2 text-sm text-blue-100 transition hover:text-white"
+            >
+              <FiMail className="shrink-0" />
+              info@maconclub.com
+            </a>
+
+            <a
+              href="https://wa.me/393273213234"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/20"
+            >
+              <FaWhatsapp className="text-lg" />
+              +39 327 321 3234
+            </a>
+
+          </div>
 
         </div>
 
-        {/* LINK LEGALI */}
-        <div className="mt-7 flex flex-wrap justify-center gap-6 text-sm">
-          <a
-            href="/privacy"
-            className="text-blue-100 underline underline-offset-4 hover:text-white transition"
-          >
-            Privacy Policy
-          </a>
+        <div className="mt-10 flex flex-col gap-5 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
 
-          <a
-            href="/terms"
-            className="text-blue-100 underline underline-offset-4 hover:text-white transition"
-          >
-            Termini e Condizioni
-          </a>
-        </div>
+          <div>
+            <p className="text-sm font-semibold">
+              MaconClub &copy; {new Date().getFullYear()}
+            </p>
 
-        {/* COPYRIGHT E DATI AZIENDALI */}
-        <div className="mt-9 pt-6 border-t border-white/20">
-          <p className="text-sm font-semibold text-white">
-            MaconClub © {new Date().getFullYear()}
-          </p>
+            <p className="mt-1 text-xs text-blue-100">
+              Mauro Imparato | P. IVA 10846121217
+            </p>
+          </div>
 
-          <p className="mt-2 text-xs text-blue-100">
-            Mauro Imparato | P. IVA 10846121217
-          </p>
+          <nav aria-label="Informazioni legali" className="flex flex-wrap gap-5 text-xs text-blue-100">
+
+            <Link href="/privacy" className="hover:text-white hover:underline">
+              Privacy Policy
+            </Link>
+
+            <Link href="/terms" className="hover:text-white hover:underline">
+              Termini e Condizioni
+            </Link>
+
+          </nav>
+
         </div>
 
       </div>
+
     </footer>
   );
 }
-
